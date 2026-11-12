@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import DataTable from "react-data-table-component";
-import { getSavedDatabaseSchema } from "../lib/databaseSchema.js";
+import savedSchema from "../data/schema.json";
 import { supabase } from "../lib/supabase.js";
 import "./DbBrowser.css";
 
 export default function DbBrowser() {
-  const [schema] = useState(getSavedDatabaseSchema);
+  const [schema] = useState(() => (Array.isArray(savedSchema) ? savedSchema : []));
   const [selectedTable, setSelectedTable] = useState(schema[0]?.name ?? "");
   const [dbData, setDbData] = useState([]);
   const [page, setPage] = useState(1);
