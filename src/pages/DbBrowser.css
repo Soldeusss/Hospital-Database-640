@@ -1,0 +1,232 @@
+.db-browser {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px 0 80px;
+  color: var(--ink);
+}
+
+.db-browser__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.db-browser__eyebrow {
+  margin: 0 0 10px;
+  color: var(--teal-glow);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.db-browser h1,
+.db-browser h2,
+.db-browser p {
+  margin-top: 0;
+}
+
+.db-browser h1 {
+  margin-bottom: 10px;
+  color: var(--foam);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.db-browser__intro {
+  max-width: 520px;
+  margin-bottom: 0;
+  color: #b8d0c7;
+  font-size: 0.98rem;
+}
+
+.db-browser__badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid rgba(164, 220, 202, 0.25);
+  border-radius: 999px;
+  color: #cae5da;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.db-browser__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64d5ae;
+  box-shadow: 0 0 0 4px rgba(100, 213, 174, 0.12);
+}
+
+.db-browser__panel {
+  overflow: hidden;
+  border: 1px solid #dce8e2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgba(3, 35, 29, 0.2);
+}
+
+.db-browser__toolbar {
+  display: flex;
+  gap: 18px;
+  padding: 24px;
+  background: #fbfdfc;
+  border-bottom: 1px solid #e8f0ec;
+}
+
+.db-browser__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.db-browser__field--table {
+  width: 230px;
+}
+
+.db-browser__field--search {
+  flex: 1;
+}
+
+.db-browser__field label {
+  color: #587169;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.db-browser select,
+.db-browser input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #cbdcd4;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.db-browser select {
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.db-browser input {
+  padding: 0 14px;
+}
+
+.db-browser select:focus,
+.db-browser input:focus {
+  border-color: var(--teal-glow);
+  box-shadow: 0 0 0 3px rgba(31, 154, 130, 0.14);
+}
+
+.db-browser__search {
+  position: relative;
+}
+
+.db-browser__search span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--teal);
+  font-size: 1.45rem;
+  line-height: 1;
+  transform: translateY(-53%);
+}
+
+.db-browser__search input {
+  padding-left: 40px;
+}
+
+.db-browser__table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 24px 18px;
+}
+
+.db-browser__table-heading h2 {
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.db-browser__table-heading p {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: #789087;
+  font-size: 0.86rem;
+}
+
+.db-browser__count {
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.db-browser__error,
+.db-browser__empty {
+  margin: 0 24px 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.db-browser__error {
+  color: #9c3d35;
+  background: #fff1ef;
+}
+
+.db-browser__empty {
+  color: #668079;
+  background: #f3f8f5;
+}
+
+.db-browser__loading {
+  padding: 48px;
+  color: #668079;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .db-browser {
+    width: min(100% - 24px, 1180px);
+    padding: 36px 0 48px;
+  }
+
+  .db-browser__header,
+  .db-browser__table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .db-browser__toolbar {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .db-browser__field--table {
+    width: 100%;
+  }
+
+  .db-browser__table-heading {
+    padding: 20px 18px 14px;
+  }
+}

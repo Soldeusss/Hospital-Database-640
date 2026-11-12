@@ -1,34 +1,35 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase.js'
-import './Home.css'
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase.js";
+import { useNavigate } from "react-router-dom";
+import "./Home.css";
 
 export default function Home() {
-  const [dbStatus, setDbStatus] = useState('checking')
+  const [dbStatus, setDbStatus] = useState("checking");
 
   useEffect(() => {
-    let cancelled = false
+    let cancelled = false;
 
     async function checkConnection() {
-      const { error } = await supabase.auth.getSession()
-      if (cancelled) return
-      setDbStatus(error ? 'offline' : 'online')
+      const { error } = await supabase.auth.getSession();
+      if (cancelled) return;
+      setDbStatus(error ? "offline" : "online");
     }
 
     checkConnection().catch(() => {
-      if (!cancelled) setDbStatus('offline')
-    })
+      if (!cancelled) setDbStatus("offline");
+    });
 
     return () => {
-      cancelled = true
-    }
-  }, [])
+      cancelled = true;
+    };
+  }, []);
 
   const statusLabel =
-    dbStatus === 'checking'
-      ? 'Connecting…'
-      : dbStatus === 'online'
-        ? 'Database online'
-        : 'Database offline'
+    dbStatus === "checking"
+      ? "Connecting…"
+      : dbStatus === "online"
+        ? "Database online"
+        : "Database offline";
 
   return (
     <div className="home">
@@ -57,9 +58,12 @@ export default function Home() {
             built for clear daily operations.
           </p>
           <div className="home__actions">
-            <a className="home__cta home__cta--primary" href="#enter">
-              Enter system
-            </a>
+            {useNavigate && (
+              <a className="home__cta home__cta--primary" href="/browser">
+                Enter system
+              </a>
+            )}
+
             <a className="home__cta home__cta--ghost" href="#overview">
               View overview
             </a>
@@ -67,5 +71,5 @@ export default function Home() {
         </div>
       </main>
     </div>
-  )
+  );
 }

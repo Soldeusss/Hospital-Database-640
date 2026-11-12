@@ -1,0 +1,348 @@
+[
+  {
+    "name": "Admissions",
+    "purpose": "Records hospital visits and optionally links them to a patient and attending doctor.",
+    "primaryKey": ["Admission_ID"],
+    "columns": [
+      {
+        "name": "Admission_ID",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "Patient_ID",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "Doctor_ID",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "Admission_Date",
+        "type": "timestamp",
+        "nullable": true
+      },
+      {
+        "name": "Room_Type",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Discharge_Date",
+        "type": "timestamp",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "Patient_ID",
+        "references": "Patients.Patient_ID"
+      },
+      {
+        "column": "Doctor_ID",
+        "references": "Doctors.Doctor_ID"
+      }
+    ]
+  },
+  {
+    "name": "Billing",
+    "purpose": "Stores a billing record per admission, including insurance, amounts owed, and payment details.",
+    "primaryKey": ["Admission_ID"],
+    "columns": [
+      {
+        "name": "Admission_ID",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "Total_Bill",
+        "type": "double precision",
+        "nullable": true
+      },
+      {
+        "name": "Insurance_Cover",
+        "type": "double precision",
+        "nullable": true
+      },
+      {
+        "name": "Final_Amount_Payable",
+        "type": "double precision",
+        "nullable": true
+      },
+      {
+        "name": "Payment_Mode",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "EMI_Months",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "Monthly_EMI",
+        "type": "double precision",
+        "nullable": true
+      },
+      {
+        "name": "Payment_Status",
+        "type": "text",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "Admission_ID",
+        "references": "Admissions.Admission_ID"
+      }
+    ]
+  },
+  {
+    "name": "Calendar",
+    "purpose": "Stores individual dates with month, quarter, and year descriptors for date-based analysis.",
+    "primaryKey": ["Date"],
+    "columns": [
+      {
+        "name": "Date",
+        "type": "date",
+        "nullable": false
+      },
+      {
+        "name": "Month",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "Month_No",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "Quarter",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "Year",
+        "type": "integer",
+        "nullable": false
+      }
+    ],
+    "foreignKeys": []
+  },
+  {
+    "name": "Departments",
+    "purpose": "Stores hospital departments.",
+    "primaryKey": ["Department_ID"],
+    "columns": [
+      {
+        "name": "Department_ID",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "Department_Name",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Floor_Number",
+        "type": "bigint",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": []
+  },
+  {
+    "name": "Diagnoses",
+    "purpose": "Records diagnosis descriptions and dates associated with admissions.",
+    "primaryKey": ["Diagnosis_ID"],
+    "columns": [
+      {
+        "name": "Diagnosis_ID",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "Admission_ID",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "Diagnosis_Name",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Diagnosis_Date",
+        "type": "timestamp",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "Admission_ID",
+        "references": "Admissions.Admission_ID"
+      }
+    ]
+  },
+  {
+    "name": "Doctors",
+    "purpose": "Stores doctor information and department associations.",
+    "primaryKey": ["Doctor_ID"],
+    "columns": [
+      {
+        "name": "Doctor_ID",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "Doctor_Name",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Department_ID",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "Specialization",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Consultation_Fee",
+        "type": "bigint",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "Department_ID",
+        "references": "Departments.Department_ID"
+      }
+    ]
+  },
+  {
+    "name": "Medications",
+    "purpose": "Stores medication names and dosage instructions for hospital admissions.",
+    "primaryKey": ["Medication_ID"],
+    "columns": [
+      {
+        "name": "Medication_ID",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "Admission_ID",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "Medication_Name",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Dosage_Instructions",
+        "type": "text",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "Admission_ID",
+        "references": "Admissions.Admission_ID"
+      }
+    ]
+  },
+  {
+    "name": "Patients",
+    "purpose": "Stores patient identifiers, names, demographic information, and contact details.",
+    "primaryKey": ["Patient_ID"],
+    "columns": [
+      {
+        "name": "Patient_ID",
+        "type": "bigint",
+        "nullable": false
+      },
+      {
+        "name": "Patient_Name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "Gender",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Date_of_Birth",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "Blood_Group",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Phone",
+        "type": "varchar",
+        "nullable": true
+      },
+      {
+        "name": "City",
+        "type": "text",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": []
+  },
+  {
+    "name": "Treatment",
+    "purpose": "Records treatment types and associated treatment, medicine, and laboratory costs.",
+    "primaryKey": ["Treatment_ID"],
+    "columns": [
+      {
+        "name": "Treatment_ID",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "Admission_ID",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "Treatment_Type",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "Treatment_Cost",
+        "type": "double precision",
+        "nullable": true
+      },
+      {
+        "name": "Medicine_Cost",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "Lab_Cost",
+        "type": "bigint",
+        "nullable": true
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "Admission_ID",
+        "references": "Admissions.Admission_ID"
+      }
+    ]
+  }
+]

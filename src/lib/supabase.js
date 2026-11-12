@@ -9,4 +9,10 @@ if (!supabaseUrl || !supabaseAnonKey) {
   )
 }
 
+if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(supabaseUrl)) {
+  throw new Error(
+    'VITE_SUPABASE_URL must be the project API URL, such as https://<project-ref>.supabase.co, not a Supabase dashboard URL.',
+  )
+}
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
