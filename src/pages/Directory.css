@@ -1,0 +1,125 @@
+.directory {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px 0 80px;
+  color: var(--ink);
+}
+
+.directory__header {
+  margin-bottom: 32px;
+}
+
+.directory__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(164, 220, 202, 0.35);
+  border-radius: 9px;
+  color: #cae5da;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.directory__home:hover {
+  border-color: rgba(164, 220, 202, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--foam);
+}
+
+.directory__eyebrow {
+  margin: 0 0 10px;
+  color: var(--teal-glow);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.directory h1,
+.directory h2,
+.directory p {
+  margin-top: 0;
+}
+
+.directory h1 {
+  margin-bottom: 10px;
+  color: var(--foam);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.directory__intro {
+  max-width: 520px;
+  margin-bottom: 0;
+  color: #b8d0c7;
+  font-size: 0.98rem;
+}
+
+.directory__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directory__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 190px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(3, 35, 29, 0.16);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.directory__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(3, 35, 29, 0.24);
+}
+
+.directory__card h2 {
+  margin-bottom: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.directory__card p {
+  flex: 1;
+  margin-bottom: 0;
+  color: #789087;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.directory__card span {
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .directory {
+    width: min(100% - 24px, 1180px);
+    padding: 36px 0 48px;
+  }
+}

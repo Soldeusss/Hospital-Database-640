@@ -13,6 +13,31 @@
   margin-bottom: 32px;
 }
 
+.db-browser__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(164, 220, 202, 0.35);
+  border-radius: 9px;
+  color: #cae5da;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.db-browser__home:hover {
+  border-color: rgba(164, 220, 202, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--foam);
+}
+
 .db-browser__eyebrow {
   margin: 0 0 10px;
   color: var(--teal-glow);

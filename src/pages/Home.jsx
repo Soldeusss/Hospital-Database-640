@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase.js";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Home.css";
 
 export default function Home() {
@@ -63,6 +63,10 @@ export default function Home() {
                 Enter system
               </a>
             )}
+
+            <Link className="home__cta home__cta--ghost" to="/directory">
+              Record directory
+            </Link>
 
             <a className="home__cta home__cta--ghost" href="#overview">
               View overview

@@ -1,12 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import DataTable from "react-data-table-component";
 import savedSchema from "../data/schema.json";
 import { supabase } from "../lib/supabase.js";
 import "./DbBrowser.css";
 
+function tableInSchema(schema, tableName) {
+  return schema.some((table) => table.name === tableName) ? tableName : "";
+}
+
 export default function DbBrowser() {
+  const [searchParams] = useSearchParams();
+  const tableFromUrl = searchParams.get("table") ?? "";
   const [schema] = useState(() => (Array.isArray(savedSchema) ? savedSchema : []));
-  const [selectedTable, setSelectedTable] = useState(schema[0]?.name ?? "");
+  const [selectedTable, setSelectedTable] = useState(
+    () => tableInSchema(schema, tableFromUrl) || schema[0]?.name || "",
+  );
   const [dbData, setDbData] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -17,6 +26,15 @@ export default function DbBrowser() {
   const [sortColumn, setSortColumn] = useState("");
   const [sortDirection, setSortDirection] = useState("asc");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const nextTable = tableInSchema(schema, tableFromUrl);
+    if (!nextTable) return;
+    setSelectedTable((current) => (current === nextTable ? current : nextTable));
+    setPage(1);
+    setSortColumn("");
+    setSortDirection("asc");
+  }, [schema, tableFromUrl]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -212,6 +230,9 @@ export default function DbBrowser() {
     <main className="db-browser">
       <header className="db-browser__header">
         <div>
+          <Link className="db-browser__home" to="/">
+            Return to homepage
+          </Link>
           <p className="db-browser__eyebrow">Data workspace</p>
           <h1>Hospital records</h1>
           <p className="db-browser__intro">
